@@ -1,0 +1,60 @@
+// --- 1. Soru & Cevap Tanımlamaları ---
+const DOGRU_CEVAPLAR = {
+    1: "29.07.2025",      
+    2: "TAVUKLU PİLAV",   
+    3: "GALATASARAY",     
+    4: "GECE MAVİSİ",     
+    5: "PARANOID"         
+};
+
+// --- 2. Ana Kontrol Fonksiyonu (İpucu Ataması Yok, Sadece Kontrol) ---
+function bolumKontrolEt(bolumNo) {
+    const cevapInput = document.getElementById(`cevap${bolumNo}`);
+    const mesajElementi = document.getElementById(`mesaj${bolumNo}`);
+    
+    // Türkçe karakter ve büyük harf kontrolü
+    const girilenCevap = cevapInput.value.trim().toUpperCase()
+                                .replace(/İ/g, 'I').replace(/Ğ/g, 'G').replace(/Ü/g, 'U')
+                                .replace(/Ö/g, 'O').replace(/Ş/g, 'S').replace(/Ç/g, 'C');
+
+    if (girilenCevap === DOGRU_CEVAPLAR[bolumNo]) {
+        mesajElementi.style.color = 'green';
+        mesajElementi.innerHTML = "Doğru! Bir sonraki bölüme geçebilirsin. Gizli harfleri not almayı unutma!";
+        
+        // Mevcut bölümü gizle
+        document.getElementById(`bolum${bolumNo}`).style.display = 'none';
+        
+        // Sonraki bölümü veya final kilidini göster
+        const sonrakiBolum = document.getElementById(`bolum${bolumNo + 1}`);
+        if (sonrakiBolum) {
+            sonrakiBolum.style.display = 'block';
+        } else {
+            // Tüm sorular bittiyse, final kilit ekranını göster
+            document.getElementById('videoKilit').style.display = 'block';
+        }
+    } else {
+        mesajElementi.style.color = 'red';
+        mesajElementi.innerHTML = "Yanlış cevap, tekrar dene!";
+    }
+}
+
+// --- 3. Final Şifresi Kontrolü (SENINLEHERSEY) ---
+function finalSifreKontrol() {
+    // Toplanan harflerden oluşan anlamlı ifade
+    const BEKLENEN_SIFRE = "SENINLEHERSEY"; 
+    
+    const girilenSifre = document.getElementById('finalSifreGiris').value.trim().toUpperCase();
+    
+    if (girilenSifre === BEKLENEN_SIFRE) {
+        document.getElementById('videoKilit').style.display = 'none';
+        document.getElementById('oyunAlani').style.display = 'none'; 
+        document.getElementById('videoAlani').style.display = 'block'; 
+    } else {
+        document.getElementById('finalMesaj').innerHTML = "Şifre yanlış. Soruların içindeki kalın harfleri sırayla topladığından emin ol!";
+    }
+}
+
+// Oyunun ilk başlangıcı
+window.onload = function() {
+    document.getElementById('bolum1').style.display = 'block';
+};
